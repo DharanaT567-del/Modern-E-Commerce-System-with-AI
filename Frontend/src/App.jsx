@@ -1,17 +1,11 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+import "./index.css";
+import Home from "../Homepage/Home.jsx";
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-    
-    </>
-  )
-}
-
-export default App
+createRoot(document.getElementById("root")).render(
+  <>
+  <App />
+  <Home />
+  </>
+);
