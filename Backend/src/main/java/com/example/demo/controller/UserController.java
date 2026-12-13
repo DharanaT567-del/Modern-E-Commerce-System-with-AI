@@ -1,53 +1,22 @@
 package com.example.demo.controller;
-
-import com.example.demo.model.User;
-import com.example.demo.service.JwtService;
-
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import java.util.Map;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api/user")
 public class UserController {
-
-
-    private final JwtService jwtService;
-
-
-    public UserController(JwtService jwtService) {
-        this.jwtService = jwtService;
+    @GetMapping("/profile")
+    public Map<String, Object> getProfile(Authentication authentication) {
+        return Map.of(
+                "username",
+                authentication.getName(),
+                "roles",
+                authentication.getAuthorities()
+        );
     }
-
-
-
-    @PostMapping("/register")
-    public User register(@RequestBody User user) {
-
-        return user;
-
+    @GetMapping("/home")
+    public String home() {
+        return "Welcome to User Dashboard";
     }
-
-
-
-    @PostMapping("/login")
-    public String login(@RequestBody User user) {
-
-
-        // Temporary authentication logic
-        boolean isAuthenticated = true;
-
-
-        if(isAuthenticated) {
-
-            return jwtService.generateToken(
-                    user.getUsername()
-            );
-
-        } else {
-
-            return "Login Failed";
-
-        }
-
-    }
-
 }
