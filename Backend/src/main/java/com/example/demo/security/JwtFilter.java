@@ -45,31 +45,17 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(
-
             HttpServletRequest request,
-
             HttpServletResponse response,
-
             FilterChain filterChain)
-
             throws ServletException, IOException {
-
-        // Step 1 - Read authorization header
-
         String authHeader =
                 request.getHeader("Authorization");
-
-        // Step 2 - Check bearer token
-
         if (authHeader == null ||
                 !authHeader.startsWith("Bearer ")) {
-
             filterChain.doFilter(request, response);
-
             return;
         }
-
-        // Step 3 - Extract JWT
 
         String token = authHeader.substring(7);
 
@@ -91,38 +77,24 @@ public class JwtFilter extends OncePerRequestFilter {
                 UserDetails userDetails =
                         userDetailsService
                                 .loadUserByUsername(username);
-
-                // Step 7 - Create authentication object
-
                 UsernamePasswordAuthenticationToken
                         authentication =
                         new UsernamePasswordAuthenticationToken(
-
                                 userDetails,
-
                                 null,
-
                                 userDetails.getAuthorities()
                         );
-
-                // Step 8 - Add request details
-
                 authentication.setDetails(
 
                         new WebAuthenticationDetailsSource()
                                 .buildDetails(request)
                 );
-
-                // Step 9 - Save authentication
-
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
             }
-
         } catch (JwtException |
                  IllegalArgumentException |
                  UsernameNotFoundException exception) {
-
             SecurityContextHolder.clearContext();
 
             response.setStatus(
@@ -137,9 +109,6 @@ public class JwtFilter extends OncePerRequestFilter {
 
             return;
         }
-
-        // Step 10 - Continue request
-
         filterChain.doFilter(request, response);
     }
 }
